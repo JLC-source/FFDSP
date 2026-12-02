@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200">
+  <defs>
+    <radialGradient id="limud-hachassidus-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f6e3b8" stop-opacity="0.6"/>
+      <stop offset="0.5" stop-color="#e3a43f" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#e3a43f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="limud-hachassidus-pearl" cx="38%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#f3e6cf"/>
+      <stop offset="1" stop-color="#c9a878"/>
+    </radialGradient>
+    <linearGradient id="limud-hachassidus-shell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f1cf8a"/>
+      <stop offset="1" stop-color="#a8742a"/>
+    </linearGradient>
+    <linearGradient id="limud-hachassidus-ember" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#d9531f"/>
+      <stop offset="1" stop-color="#f6b13c"/>
+    </linearGradient>
+    <linearGradient id="limud-hachassidus-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3f7fb3" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#16365c" stop-opacity="0.8"/>
+    </linearGradient>
+  </defs>
+  <circle cx="800" cy="480" r="470" fill="url(#limud-hachassidus-glow)"/>
+  <g stroke="#f6d98f" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round">
+    <line x1="800" y1="480" x2="800" y2="60"/>
+    <line x1="800" y1="480" x2="500" y2="140"/>
+    <line x1="800" y1="480" x2="1100" y2="140"/>
+    <line x1="800" y1="480" x2="320" y2="300"/>
+    <line x1="800" y1="480" x2="1280" y2="300"/>
+  </g>
+  <!-- shell -->
+  <path d="M470 600 Q800 380 1130 600 Q1100 760 800 790 Q500 760 470 600 Z" fill="url(#limud-hachassidus-shell)"/>
+  <path d="M520 610 Q800 440 1080 610" fill="none" stroke="#fbe9b8" stroke-width="6" stroke-opacity="0.7"/>
+  <g stroke="#7a4f18" stroke-opacity="0.45" stroke-width="5" fill="none">
+    <path d="M800 790 L800 560"/><path d="M800 790 L650 580"/><path d="M800 790 L950 580"/>
+    <path d="M800 790 L560 640"/><path d="M800 790 L1040 640"/>
+  </g>
+  <!-- pearl -->
+  <circle cx="800" cy="500" r="120" fill="url(#limud-hachassidus-pearl)"/>
+  <ellipse cx="760" cy="455" rx="34" ry="22" fill="#fff" fill-opacity="0.8"/>
+  <!-- ocean -->
+  <path d="M0 860 Q200 820 400 860 T800 860 T1200 860 T1600 860 L1600 1200 L0 1200 Z" fill="url(#limud-hachassidus-water)"/>
+  <!-- coals with glowing ember -->
+  <g>
+    <path d="M560 1060 L640 960 L760 940 L830 1010 L800 1100 L620 1110 Z" fill="#241a17"/>
+    <path d="M800 1100 L830 1010 L940 990 L1030 1070 L980 1120 Z" fill="#1b1311"/>
+    <path d="M700 1020 L760 975 L810 1020 L770 1060 Z" fill="url(#limud-hachassidus-ember)"/>
+    <path d="M900 1050 L940 1015 L985 1055 L945 1085 Z" fill="url(#limud-hachassidus-ember)" fill-opacity="0.85"/>
+  </g>
+</svg>
