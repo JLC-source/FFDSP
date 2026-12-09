@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200">
+  <!-- The real story of the oil: one small sealed cruse, oil poured into the menorah cup, a flame that defies nature -->
+  <defs>
+    <radialGradient id="co-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f6c96b" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#e3a43f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="co-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#cfe0f5" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#8fb0dc" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="co-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3d58a"/>
+      <stop offset="0.5" stop-color="#d9a94a"/>
+      <stop offset="1" stop-color="#9c6d22"/>
+    </linearGradient>
+    <linearGradient id="co-oil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7de8a"/>
+      <stop offset="1" stop-color="#d6a02e"/>
+    </linearGradient>
+    <linearGradient id="co-flame" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#d9631f"/>
+      <stop offset="0.5" stop-color="#f0a432"/>
+      <stop offset="1" stop-color="#fbe3a0"/>
+    </linearGradient>
+  </defs>
+  <circle cx="800" cy="520" r="560" fill="url(#co-halo)"/>
+  <circle cx="800" cy="520" r="430" fill="none" stroke="#d9b45a" stroke-opacity="0.22" stroke-width="3"/>
+  <g stroke="#cfe0f5" stroke-opacity="0.16" stroke-width="3">
+    <line x1="800" y1="330" x2="800" y2="40"/><line x1="800" y1="330" x2="380" y2="90"/><line x1="800" y1="330" x2="1220" y2="90"/>
+    <line x1="800" y1="330" x2="160" y2="330"/><line x1="800" y1="330" x2="1440" y2="330"/>
+  </g>
+  <!-- flame -->
+  <circle cx="800" cy="330" r="190" fill="url(#co-glow)"/>
+  <g transform="translate(800 440) scale(2.1)">
+    <path d="M0 -90 C 22 -55 32 -30 26 -8 C 22 6 10 12 0 12 C -10 12 -22 6 -26 -8 C -32 -30 -10 -50 0 -90 Z" fill="url(#co-flame)"/>
+    <path d="M0 -50 C 12 -30 16 -16 12 -6 C 9 2 4 5 0 5 C -4 5 -9 2 -12 -6 C -16 -16 -8 -30 0 -50 Z" fill="#fff6dc"/>
+  </g>
+  <!-- menorah oil cup -->
+  <path d="M690 470 L910 470 C 900 530, 860 560, 800 560 C 740 560, 700 530, 690 470 Z" fill="url(#co-gold)"/>
+  <rect x="675" y="458" width="250" height="20" rx="10" fill="url(#co-gold)"/>
+  <rect x="786" y="560" width="28" height="360" rx="10" fill="url(#co-gold)"/>
+  <path d="M600 1090 C 680 1050, 740 1020, 760 960 L 760 900 L 840 900 L 840 960 C 860 1020, 920 1050, 1000 1090 Z" fill="url(#co-gold)"/>
+  <rect x="570" y="1080" width="460" height="26" rx="12" fill="url(#co-gold)"/>
+  <!-- pouring cruse of oil (left) -->
+  <g transform="rotate(-38 360 560)">
+    <path d="M300 420 L420 420 C 440 450, 470 500, 470 580 C 470 680, 420 740, 360 740 C 300 740, 250 680, 250 580 C 250 500, 280 450, 300 420 Z" fill="url(#co-gold)"/>
+    <rect x="312" y="380" width="96" height="46" rx="10" fill="url(#co-gold)"/>
+    <path d="M285 540 C 320 520, 400 520, 435 540" fill="none" stroke="#9c6d22" stroke-width="8" stroke-linecap="round" opacity="0.5"/>
+    <path d="M280 620 C 320 650, 400 650, 440 620" fill="none" stroke="#9c6d22" stroke-width="8" stroke-linecap="round" opacity="0.5"/>
+  </g>
+  <!-- oil stream and drops -->
+  <path d="M492 330 C 580 330, 650 380, 760 478" fill="none" stroke="url(#co-oil)" stroke-width="14" stroke-linecap="round" opacity="0.9"/>
+  <g fill="url(#co-oil)">
+    <path d="M620 410 C 630 430 640 440 630 452 C 620 458 608 450 610 438 C 612 428 618 420 620 410 Z"/>
+    <path d="M700 450 C 708 466 716 474 708 484 C 700 488 690 482 692 472 C 694 464 698 458 700 450 Z"/>
+  </g>
+  <!-- small sealed jug on the right: the one cruse found -->
+  <g>
+    <path d="M1140 760 L1260 760 C 1290 800, 1310 850, 1310 920 C 1310 1010, 1260 1060, 1200 1060 C 1140 1060, 1090 1010, 1090 920 C 1090 850, 1110 800, 1140 760 Z" fill="url(#co-gold)"/>
+    <rect x="1150" y="716" width="100" height="50" rx="10" fill="url(#co-gold)"/>
+    <circle cx="1200" cy="690" r="26" fill="none" stroke="#f3d58a" stroke-width="8"/>
+    <path d="M1118 880 C 1160 905, 1240 905, 1282 880" fill="none" stroke="#9c6d22" stroke-width="8" stroke-linecap="round" opacity="0.5"/>
+    <circle cx="1200" cy="930" r="70" fill="url(#co-glow)"/>
+  </g>
+</svg>
