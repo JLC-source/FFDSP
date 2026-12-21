@@ -1,0 +1,27 @@
+guid: 6b18f644-3663-4986-8556-98100202ddd3
+title: Basi LeGani - Introduction
+description: |-
+  After the Frierdiker Rebbe's passing on Yud Shevat 5710, the Chassidim were left with a precious gift: the maamar Basi LeGani, prepared in advance for four upcoming dates. The class tells the story behind it, the Rebbe's call to turn the seven days of celebration into real Torah study, and the family tree of the Chabad Rebbes and Rebbetzins connected to these dates. We also learn why last words matter, and what the Frierdiker Rebbe's books can teach us.
+  Maamar Basi LeGani 5710, introduction
+pub_date: '2026-12-21T01:28:15Z'
+episode_type: full
+duration_seconds: 2280
+audio:
+  file: ffts-2026-12-21-basi-legani-introduction-69e3a719.mp3
+  bytes: 18240199
+  type: audio/mpeg
+  archive_item: food-for-the-soul-2026
+transcript: transcripts/2026-12-21-basi-legani-introduction.srt
+source:
+  drive_file_id: 1zeKOqIXgsHTEw7crcNFxJkladjjAWjMs
+  drive_file_name: basi legani intro.mp3
+  recorded: '2026-12-20T14:11:14.267Z'
+processing:
+  duration_seconds: 2280
+  loudness_lufs: -16.4
+  loudness_range_lu: 6.3
+  true_peak_dbfs: -2.2
+  original_loudness_lufs: -17.5
+series: basi-legani-5710
+part: 1
+image: episode-art/2026-12-21-basi-legani-introduction.jpg
