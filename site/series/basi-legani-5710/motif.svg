@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200">
+<defs>
+<radialGradient id="basi-legani-5710-glow" cx="50%" cy="45%" r="50%"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+<linearGradient id="basi-legani-5710-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e3a8"/><stop offset=".5" stop-color="#e3b04b"/><stop offset="1" stop-color="#a8741f"/></linearGradient>
+<linearGradient id="basi-legani-5710-leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fcf9a"/><stop offset="1" stop-color="#2f7a55"/></linearGradient>
+<linearGradient id="basi-legani-5710-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb2e8"/><stop offset="1" stop-color="#2c5ea0"/></linearGradient>
+</defs>
+<circle cx="800" cy="520" r="520" fill="url(#basi-legani-5710-glow)"/>
+<g stroke="#f6e3a8" stroke-opacity=".35" stroke-width="3">
+<line x1="800" y1="520" x2="800" y2="40"/><line x1="800" y1="520" x2="400" y2="120"/><line x1="800" y1="520" x2="1200" y2="120"/><line x1="800" y1="520" x2="280" y2="400"/><line x1="800" y1="520" x2="1320" y2="400"/>
+</g>
+<path d="M780 1100 C770 900 790 760 800 560 C810 760 830 900 820 1100 Z" fill="url(#basi-legani-5710-gold)"/>
+<g fill="url(#basi-legani-5710-leaf)">
+<path d="M795 800 C650 780 560 700 520 600 C650 600 760 660 795 800 Z"/>
+<path d="M805 740 C950 720 1040 640 1080 540 C950 540 840 600 805 740 Z"/>
+<path d="M795 940 C680 930 590 880 540 800 C660 800 750 850 795 940 Z"/>
+<path d="M805 900 C920 890 1010 840 1060 760 C940 760 850 810 805 900 Z"/>
+</g>
+<g fill="url(#basi-legani-5710-gold)">
+<circle cx="800" cy="500" r="70"/>
+<circle cx="800" cy="360" r="46"/><circle cx="660" cy="470" r="46"/><circle cx="940" cy="470" r="46"/>
+<circle cx="710" cy="590" r="40"/><circle cx="890" cy="590" r="40"/>
+</g>
+<g fill="url(#basi-legani-5710-blue)" opacity=".9">
+<circle cx="500" cy="300" r="22"/><circle cx="1100" cy="300" r="22"/><circle cx="420" cy="520" r="18"/><circle cx="1180" cy="520" r="18"/>
+</g>
+<path d="M300 1100 Q800 1030 1300 1100" stroke="url(#basi-legani-5710-gold)" stroke-width="8" fill="none"/>
+</svg>
