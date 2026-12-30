@@ -4,7 +4,8 @@ name: Process new recordings
 # ("Torah Classes/Inbox" for Food for the Soul, "Torah Classes/Clases en Español/Inbox"
 # for Alimento para la Neshamá), clean them,
 # transcribe, let Claude write the title/description, upload the audio, and
-# open a pull request for approval. Nothing goes live until the PR is merged.
+# open a pull request. With auto_publish: true in config.yml the pull request is
+# merged right away and the episode goes live; otherwise it waits for your merge.
 on:
   schedule:
     - cron: "17 10,22 * * *"   # twice a day, ~6:17am and ~6:17pm New York time
@@ -13,6 +14,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write   # to start "Publish feed" after merging (a bot merge does not start it by itself)
 
 concurrency:
   group: process-recordings
@@ -63,6 +65,8 @@ jobs:
       DONE: ${{ matrix.done }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # newest main, so an episode published earlier in this run counts for numbering
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -166,10 +170,27 @@ jobs:
           if gh pr view "$BRANCH" --json state -q .state 2>/dev/null | grep -q OPEN; then
             gh pr edit "$BRANCH" --title "$TITLE" --body-file "$WORK/pr_body.md"
           else
+            REVIEW=(--reviewer "$OWNER")
+            [ "$(cat "$WORK/auto_publish.txt")" = yes ] && REVIEW=()   # nothing to review when it publishes itself
             gh pr create --head "$BRANCH" --base main --title "$TITLE" --body-file "$WORK/pr_body.md" \
-              --assignee "$OWNER" --reviewer "$OWNER"   # assigning you is what sends the notification
+              --assignee "$OWNER" "${REVIEW[@]}"   # assigning you is what sends the notification
           fi
 
       - name: Move original recording to Drive "Done"
         run: |
           rclone backend moveid ffts: "$FILE_ID" "$DONE/"
+
+      - name: Publish right away (auto_publish in config.yml)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(cat "$WORK/auto_publish.txt")" != yes ]; then
+            echo "Waiting for your approval (auto_publish is off, or this looks like a duplicate)."
+            exit 0
+          fi
+          for i in 1 2 3 4 5; do
+            gh pr merge "episode/$FILE_ID" --merge && break
+            [ "$i" = 5 ] && { echo "Could not merge; the pull request waits for you."; exit 1; }
+            sleep 15
+          done
+          gh workflow run publish.yml --ref main

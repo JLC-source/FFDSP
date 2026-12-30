@@ -2,6 +2,8 @@ name: Claude edits
 
 # Comment "@claude ..." on an episode pull request to change its title or
 # description. Only the repository owner can trigger this.
+# On an episode that is already published (merged), Claude works on a new branch
+# and the change is merged into main and published right away.
 on:
   issue_comment:
     types: [created]
@@ -12,6 +14,7 @@ permissions:
   contents: write
   pull-requests: write
   issues: write
+  actions: write   # to start "Publish feed" after a fix to a published episode
 
 jobs:
   claude:
@@ -37,21 +40,47 @@ jobs:
             --allowedTools Read,Edit,Write
             --append-system-prompt "This pull request adds one podcast episode: either Food for the Soul (English; files in episodes/, site/) or Alimento para la Neshamá (Spanish; the same files under shows/es/, and its text must stay in Spanish). Its text lives in the episodes/*.yml file (fields: title, description, series, part). Its artwork is drawn from site/series/<series>/motif.svg (a symbolic SVG illustration, viewBox 0 0 1600 1200, transparent background, warm gold tones, no text) and site/series/<series>/series.yml (title_en, title_he, subtitle). To change the picture, edit motif.svg; the artwork JPG is redrawn automatically afterwards, so do not edit JPG files. Change only what Rabbi Raskin asks for, keep the YAML valid, and never change guid, audio, source, pub_date or processing."
 
-      - name: Redraw episode artwork
+      - name: Redraw episode artwork (and publish fixes to published episodes)
         env:
           GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.issue.number || github.event.pull_request.number }}
         run: |
-          BRANCH=$(gh pr view ${{ github.event.issue.number || github.event.pull_request.number }} --json headRefName -q .headRefName)
-          git fetch -q origin main "$BRANCH" && git checkout -q -B "$BRANCH" "origin/$BRANCH"
-          EPS=$(git diff --name-only origin/main...HEAD -- 'episodes/*.yml')
-          ES_EPS=$(git diff --name-only origin/main...HEAD -- 'shows/es/episodes/*.yml')
-          [ -z "$EPS$ES_EPS" ] && exit 0
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg librsvg2-bin > /dev/null
-          mkdir -p ~/.local/share/fonts && cp fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f > /dev/null
-          pip install -q PyYAML==6.0.3
-          [ -n "$EPS" ] && python scripts/make_art.py episode $EPS
-          [ -n "$ES_EPS" ] && SHOW=es python scripts/make_art.py episode $ES_EPS
+          STATE=$(gh pr view "$PR" --json state -q .state)
           git config user.name "Food for the Soul pipeline"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site episodes shows
-          git diff --cached --quiet || { git commit -qm "Redraw episode artwork"; git push -q origin "$BRANCH"; }
+          if [ "$STATE" = OPEN ]; then
+            BRANCH=$(gh pr view "$PR" --json headRefName -q .headRefName)
+            git fetch -q origin main "$BRANCH" && git checkout -q -B "$BRANCH" "origin/$BRANCH"
+          else
+            # Already published: Claude made its change on a new branch from main.
+            BRANCH=$(git branch --show-current)
+            if [ -z "$BRANCH" ] || [ "$BRANCH" = main ]; then echo "No branch with changes."; exit 0; fi
+            git add episodes transcripts site shows
+            git diff --cached --quiet || git commit -qm "Changes asked for on #$PR"
+            git fetch -q origin main
+            git ls-remote --exit-code -q origin "refs/heads/$BRANCH" >/dev/null && git pull -q --rebase origin "$BRANCH" || true
+            git push -q -u origin "$BRANCH"
+          fi
+          EPS=$(git diff --name-only origin/main...HEAD -- 'episodes/*.yml')
+          ES_EPS=$(git diff --name-only origin/main...HEAD -- 'shows/es/episodes/*.yml')
+          if [ -n "$EPS$ES_EPS" ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg librsvg2-bin > /dev/null
+            mkdir -p ~/.local/share/fonts && cp fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f > /dev/null
+            pip install -q PyYAML==6.0.3
+            if [ -n "$EPS" ]; then python scripts/make_art.py episode $EPS; fi
+            if [ -n "$ES_EPS" ]; then SHOW=es python scripts/make_art.py episode $ES_EPS; fi
+            git add site episodes shows
+            git diff --cached --quiet || { git commit -qm "Redraw episode artwork"; git push -q origin "$BRANCH"; }
+          fi
+          if [ "$STATE" = MERGED ] && [ "$(git rev-list --count origin/main..HEAD)" != 0 ]; then
+            TITLE=$(gh pr view "$PR" --json title -q .title)
+            gh pr create --head "$BRANCH" --base main --title "✏️ Update: $TITLE" \
+              --body "Changes asked for on #$PR, published automatically."
+            for i in 1 2 3 4 5; do
+              gh pr merge "$BRANCH" --merge --delete-branch && break
+              [ "$i" = 5 ] && { echo "Could not merge the fix."; exit 1; }
+              sleep 15
+            done
+            gh workflow run publish.yml --ref main
+            gh pr comment "$PR" --body "✏️ Done. The change is published and shows up in the feed within a few minutes."
+          fi
