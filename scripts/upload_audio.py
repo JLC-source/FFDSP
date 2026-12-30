@@ -46,8 +46,12 @@ def upload_archive(path, item, title, description, cfg):
     # downloadable. Wait up to an hour, then carry on: the feed is only published
     # after approval, and publishing checks every link first.
     for _ in range(60):
-        if requests.head(url, allow_redirects=True, timeout=60).status_code == 200:
-            return url
+        try:
+            if requests.head(url, allow_redirects=True, timeout=60).status_code == 200:
+                return url
+        except (requests.ConnectionError, requests.Timeout) as e:
+            # The upload itself already succeeded; a dropped check is no reason to fail.
+            print(f"Could not check {url} yet ({e.__class__.__name__}); trying again in a minute")
         time.sleep(60)
     print(f"Note: {url} is uploaded but still processing at the Internet Archive")
     return url
