@@ -8,11 +8,12 @@ Feed: <https://jlc-source.github.io/FFDSP/feed.xml>
 1. Drop the class recording into Google Drive → **Torah Classes / Inbox**.
 2. Every morning (~6:15am New York) the pipeline picks it up: cleans the audio, transcribes it,
    has Claude write a title and description, and uploads the audio to the Internet Archive.
-3. You get a GitHub notification for a new **pull request** with the title, description and a
-   link to listen.
-   - **Approve:** Merge pull request → Confirm. Live in a few minutes.
-   - **Change:** comment `@claude …` with what to change.
-   - **Reject:** Close pull request.
+3. It goes live on its own (`auto_publish: true` in `config.yml`). You get a GitHub notification
+   for a pull request with the title, description and a link to listen; it is already merged.
+   - **Change:** comment `@claude …` with what to change. The fix is published automatically.
+   - **Take it down:** use the "delete the episode file" link in the pull request.
+   - A recording that looks like a **duplicate** is not published: it waits for you to merge or close it.
+   - To go back to approving each episode yourself, set `auto_publish: false`.
 4. The original recording and the edited MP3 end up in **Torah Classes / Done**.
 
 Want it sooner than tomorrow morning? Actions tab → **Process new recordings** → **Run workflow**.

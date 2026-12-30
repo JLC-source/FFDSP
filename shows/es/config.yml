@@ -17,6 +17,9 @@ show:
   number_episodes: true
   feed_link_text: Feed RSS del podcast
 
+# true: new episodes go live by themselves (see ../../config.yml). false: they wait for your merge.
+auto_publish: true
+
 site_url: https://jlc-source.github.io/FFDSP/es
 
 audio_host: archive

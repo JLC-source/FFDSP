@@ -125,7 +125,28 @@ def finalize(work):
     branch = f"episode/{src['id']}"
     art = (f"\n<img src=\"https://raw.githubusercontent.com/{repo.split('github.com/')[1]}/{branch}/{rel}site/episode-art/{plan['slug']}.jpg\" width=\"360\" alt=\"Episode artwork\">\n"
            if plan.get("series") else "")
-    body = f"""{warning}## 🎧 New {cfg['show']['title']} episode ready for your approval
+    auto = bool(cfg.get("auto_publish")) and not dup
+    heading = "is live" if auto else "ready for your approval"
+
+    change = """- ✏️ **Change something** (text or picture): write a comment that starts with `@claude`, for example
+  `@claude make the picture show a shofar instead`, or
+  `@claude make the title "Mayim Rabim: Love That Water Can't Extinguish"` or
+  `@claude shorten the description and mention it is from the 5738 maamar`."""
+    if auto:
+        todo = f"""### What to do
+Nothing. It was published automatically and shows up at {site}/feed.xml within a few minutes.
+{change}
+  The fix goes live by itself a few minutes after Claude finishes.
+- 🗑️ **Take it down:** [delete the episode file]({repo}/delete/main/{rel}episodes/{plan['slug']}.yml) → **Commit changes**.
+"""
+    else:
+        todo = f"""### What to do
+- ✅ **Approve:** tap **Merge pull request** → **Confirm merge**. It goes live at {site}/feed.xml within a few minutes.
+{change}
+- ❌ **Reject:** tap **Close pull request**. Nothing is published. To redo it later,
+  move the original recording from Drive “{cfg['drive']['done']}” back to “{cfg['drive']['inbox']}”.
+"""
+    body = f"""{warning}## 🎧 New {cfg['show']['title']} episode {heading}
 
 **{plan['title']}**
 {art}
@@ -139,16 +160,9 @@ def finalize(work):
 | Original file | `{src['name']}` (moved to Drive “{cfg['drive']['done']}”) |
 | Transcript | [`transcripts/{plan['slug']}.txt`]({repo}/blob/episode/{src['id']}/{rel}transcripts/{plan['slug']}.txt) |
 
-### What to do
-- ✅ **Approve:** tap **Merge pull request** → **Confirm merge**. It goes live at {site}/feed.xml within a few minutes.
-- ✏️ **Change something** (text or picture): write a comment that starts with `@claude`, for example
-  `@claude make the picture show a shofar instead`, or
-  `@claude make the title "Mayim Rabim: Love That Water Can't Extinguish"` or
-  `@claude shorten the description and mention it is from the 5738 maamar`.
-- ❌ **Reject:** tap **Close pull request**. Nothing is published. To redo it later,
-  move the original recording from Drive “{cfg['drive']['done']}” back to “{cfg['drive']['inbox']}”.
-"""
+{todo}"""
     (work / "pr_body.md").write_text(body)
+    (work / "auto_publish.txt").write_text("yes" if auto else "no")
     (work / "pr_title.txt").write_text(("⚠️ Duplicate? " if dup else "🎧 ") + plan["title"])
     print(body)
 

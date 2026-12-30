@@ -16,6 +16,12 @@ show:
   cover: cover.jpg                     # file in site/, 1400–3000 px square
   number_episodes: true                # adds itunes:episode in date order
 
+# ---- Publishing -----------------------------------------------------------
+# true:  a new episode goes live by itself as soon as it is processed (its pull
+#        request is merged automatically). Possible duplicates still wait for you.
+# false: every episode waits for you to merge its pull request.
+auto_publish: true
+
 # The permanent public address of the website/feed (GitHub Pages).
 site_url: https://jlc-source.github.io/FFDSP
 
