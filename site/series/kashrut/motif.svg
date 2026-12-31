@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200">
+  <defs>
+    <linearGradient id="kashrut-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6e3a8"/><stop offset="0.5" stop-color="#e0b45a"/><stop offset="1" stop-color="#9c6b22"/>
+    </linearGradient>
+    <linearGradient id="kashrut-wheat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f1d58a"/><stop offset="1" stop-color="#b98a35"/>
+    </linearGradient>
+    <radialGradient id="kashrut-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f6e3a8" stop-opacity="0.55"/><stop offset="1" stop-color="#f6e3a8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="kashrut-wine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a2a3c"/><stop offset="1" stop-color="#4a1424"/>
+    </linearGradient>
+    <ellipse id="kashrut-grain" cx="0" cy="0" rx="14" ry="34" fill="url(#kashrut-wheat)"/>
+  </defs>
+  <circle cx="800" cy="560" r="480" fill="url(#kashrut-glow)"/>
+  <g stroke="#e0b45a" stroke-opacity="0.35" stroke-width="3">
+    <line x1="800" y1="560" x2="800" y2="60"/><line x1="800" y1="560" x2="450" y2="200"/><line x1="800" y1="560" x2="1150" y2="200"/>
+    <line x1="800" y1="560" x2="300" y2="430"/><line x1="800" y1="560" x2="1300" y2="430"/>
+  </g>
+  <!-- wheat stalks -->
+  <g id="kashrut-stalkL" transform="translate(520 1020) rotate(-14)">
+    <path d="M0 0 C-6 -250 -4 -450 0 -620" stroke="#c9a04a" stroke-width="9" fill="none"/>
+    <g>
+      <use href="#kashrut-grain" transform="translate(-22 -560) rotate(-25)"/><use href="#kashrut-grain" transform="translate(22 -560) rotate(25)"/>
+      <use href="#kashrut-grain" transform="translate(-24 -510) rotate(-25)"/><use href="#kashrut-grain" transform="translate(24 -510) rotate(25)"/>
+      <use href="#kashrut-grain" transform="translate(-24 -460) rotate(-25)"/><use href="#kashrut-grain" transform="translate(24 -460) rotate(25)"/>
+      <use href="#kashrut-grain" transform="translate(-22 -410) rotate(-25)"/><use href="#kashrut-grain" transform="translate(22 -410) rotate(25)"/>
+      <use href="#kashrut-grain" transform="translate(0 -620)"/>
+    </g>
+  </g>
+  <g id="kashrut-stalkR" transform="translate(1080 1020) rotate(14)">
+    <path d="M0 0 C6 -250 4 -450 0 -620" stroke="#c9a04a" stroke-width="9" fill="none"/>
+    <g>
+      <use href="#kashrut-grain" transform="translate(-22 -560) rotate(-25)"/><use href="#kashrut-grain" transform="translate(22 -560) rotate(25)"/>
+      <use href="#kashrut-grain" transform="translate(-24 -510) rotate(-25)"/><use href="#kashrut-grain" transform="translate(24 -510) rotate(25)"/>
+      <use href="#kashrut-grain" transform="translate(-24 -460) rotate(-25)"/><use href="#kashrut-grain" transform="translate(24 -460) rotate(25)"/>
+      <use href="#kashrut-grain" transform="translate(-22 -410) rotate(-25)"/><use href="#kashrut-grain" transform="translate(22 -410) rotate(25)"/>
+      <use href="#kashrut-grain" transform="translate(0 -620)"/>
+    </g>
+  </g>
+  <!-- kiddush cup -->
+  <path d="M640 380 L960 380 C960 560 900 650 800 670 C700 650 640 560 640 380 Z" fill="url(#kashrut-gold)"/>
+  <path d="M652 410 L948 410 C944 540 895 625 800 645 C705 625 656 540 652 410 Z" fill="url(#kashrut-wine)"/>
+  <ellipse cx="800" cy="380" rx="160" ry="22" fill="#f6e3a8"/>
+  <ellipse cx="800" cy="384" rx="148" ry="16" fill="url(#kashrut-wine)"/>
+  <rect x="788" y="668" width="24" height="150" fill="url(#kashrut-gold)"/>
+  <ellipse cx="800" cy="745" rx="38" ry="14" fill="#f6e3a8"/>
+  <path d="M640 840 C640 810 720 800 800 800 C880 800 960 810 960 840 L990 880 L610 880 Z" fill="url(#kashrut-gold)"/>
+  <ellipse cx="800" cy="880" rx="190" ry="20" fill="#9c6b22"/>
+  <!-- blue accents -->
+  <circle cx="330" cy="260" r="10" fill="#6fa8dc"/><circle cx="1270" cy="260" r="10" fill="#6fa8dc"/>
+  <circle cx="800" cy="170" r="12" fill="#f6e3a8"/>
+</svg>
